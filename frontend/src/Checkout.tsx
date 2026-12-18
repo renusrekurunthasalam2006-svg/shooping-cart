@@ -1,4 +1,5 @@
-﻿import { useRef, useState, type FormEvent } from 'react'
+﻿import { connected, placeOrder } from './api'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useCart } from './Cart'
 import { summarize } from './cartReducer'
@@ -72,13 +73,18 @@ export function Checkout() {
         setMessage('Mock payment declined. Choose success to retry.')
         return
       }
-      const reference = crypto.randomUUID()
-      const receipt: Receipt = {total, lines: lines.map(({name,quantity,amount}) => ({name,quantity,amount}))}
-      sessionStorage.setItem('receipt.' + reference, JSON.stringify(receipt))
+      let reference: string
+      if (connected) {
+        reference = await placeOrder(data,lines.map(({id,quantity}) => ({productId:id,quantity})),total)
+      } else {
+        reference = crypto.randomUUID()
+        const receipt: Receipt = {total, lines: lines.map(({name,quantity,amount}) => ({name,quantity,amount}))}
+        sessionStorage.setItem('receipt.' + reference, JSON.stringify(receipt))
+      }
       dispatch({type:'clear'})
       navigate('/order-confirmation/' + reference, {replace:true})
     } catch {
-      setMessage('Could not save the demo receipt. Check browser storage and retry.')
+      setMessage(connected ? 'Order not confirmed. Refresh to check prices and retry with the same details.' : 'Check browser storage and retry.')
     } finally {
       setBusy(false)
       locked.current = false
@@ -105,7 +111,7 @@ export function Checkout() {
         <Summary lines={lines} total={total} />
         <aside>
           <label htmlFor="payment">Mock payment</label>
-          <p>No real charge. This demo receipt lasts for this tab only.</p>
+          <p>No real charge. {connected ? 'Use sample contact details. This order is saved in MongoDB.' : 'This demo receipt lasts for this tab only.'}</p>
           <select name="payment" id="payment" disabled={busy}>
             <option value="success">Simulate success</option>
             <option value="decline">Simulate decline</option>
@@ -134,12 +140,31 @@ function readReceipt(reference: string): Receipt | null {
 
 export function Confirmation() {
   const {reference = ''} = useParams()
-  const receipt = readReceipt(reference)
+  const [remote,setRemote] = useState<Receipt | null | undefined>()
+  const [failed,setFailed] = useState(false)
+  useEffect(() => {
+    if (!connected) return
+    let active = true
+    setRemote(undefined)
+    setFailed(false)
+    fetch('/api/orders/' + encodeURIComponent(reference))
+      .then(response => {
+        if (response.status === 404) return null
+        if (!response.ok) throw new Error()
+        return response.json()
+      })
+      .then(value => { if (active) setRemote(value) })
+      .catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  },[reference])
+  if (failed) return <article>Receipt unavailable. Refresh to try again.</article>
+  if (connected && remote === undefined) return <article>Loading order…</article>
+  const receipt = connected ? remote : readReceipt(reference)
   return <article className="basket receipt">
     {receipt ? <>
       <h1>Order confirmed</h1>
       <p>Mock payment successful. No money was charged.</p>
-      <p>Demo reference · {reference}</p>
+      <p>Order reference · {reference}</p>
       <Summary {...receipt} />
     </> : <h1>Order not found</h1>}
     <Link to="/">Continue shopping</Link>

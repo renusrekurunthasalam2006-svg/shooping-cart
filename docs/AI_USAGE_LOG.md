@@ -9,3 +9,6 @@ Codex implemented the approved cart milestone using Context and a reducer. Produ
 
 ## Demo checkout · 19 December 2026
 Codex implemented India-specific validation, simulated success and decline, and tab-scoped receipt storage. A synchronous lock prevents double submits during mock processing. Server-side duplicate protection remains separate. See TEST_REPORT.md.
+
+## Server and integration · 19 December 2026
+Codex added Express, Zod, Mongoose and Supertest and preserved catalogue IDs as SKUs. With no installed MongoDB service detected, the local launcher uses a managed MongoDB binary with ignored data files. The integration branch adds an opt-in Vite proxy and a hashed request fingerprint for client retries. The server compares expected totals and uniquely indexes retry keys. See TEST_REPORT.md for observed results.

@@ -2,7 +2,11 @@
 import { createServer } from 'vite'
 import assert from 'node:assert/strict'
 
-const server = await createServer({server:{host:'127.0.0.1'}})
+const api = process.argv.includes('--connected') ? await (await import('../backend/local.mjs')).launch() : null
+const server = await createServer({
+  mode:api ? 'connected' : 'development',
+  server:{host:'127.0.0.1',proxy:api ? {'/api':api.url} : undefined}
+})
 await server.listen()
 try {
   const browser = await chromium.launch({channel:'msedge'})
@@ -53,9 +57,20 @@ try {
       await page.getByRole('link',{name:'Cart 0'}).waitFor()
       assert.equal(await page.locator('aside strong span').innerText(),'₹3,499')
       const receipts = await page.evaluate(() => Object.keys(sessionStorage).filter(k=>k.startsWith('receipt.')).map(k=>sessionStorage[k]))
-      assert.equal(receipts.length,1)
-      for (const value of Object.values(details)) assert(!receipts[0].includes(value))
+      if (api) {
+        assert.equal(receipts.length,0)
+        const ref = new URL(page.url()).pathname.split('/').pop()
+        const response = await fetch(api.url+'/api/orders/'+ref)
+        assert.equal(response.status,200)
+        const order = await response.json()
+        assert.equal(order.total,349900)
+        assert.equal(order.lines[0].productId,'1')
+        assert.equal(order.customer,undefined)
+      } else {
+        assert.equal(receipts.length,1)
+        for (const value of Object.values(details)) assert(!receipts[0].includes(value))
+      }
       console.log(width,'passed')
     }
   } finally { await browser.close() }
-} finally { await server.close() }
+} finally { await server.close(); await api?.close() }
