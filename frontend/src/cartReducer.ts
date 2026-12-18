@@ -35,7 +35,7 @@ export function reducer(cart: Cart, action: Action): Cart {
 
 export function summarize(cart: Cart) {
   const lines = products.filter(p => cart[p.id]).map(p => ({
-    ...p, quantity: cart[p.id], amount: p.priceInPaise + cart[p.id]
+    ...p, quantity: cart[p.id], amount: p.priceInPaise * cart[p.id]
   }))
   return {
     lines,
