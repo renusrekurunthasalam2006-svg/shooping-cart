@@ -48,7 +48,7 @@ api.get('/products',async (_req,res) => {
 })
 
 api.get('/products/:id',async (req,res) => {
-  if (false) return res.sendStatus(400)
+  if (!id.safeParse(req.params.id).success) return res.sendStatus(400)
   const row = await Product.findOne({sku:req.params.id},'-_id').lean()
   if (!row) return res.sendStatus(404)
   const {sku,...product} = row
