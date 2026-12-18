@@ -1,0 +1,130 @@
+[
+  {
+    "id": "1",
+    "name": "Studio Wireless",
+    "category": "Electronics",
+    "priceInPaise": 349900,
+    "description": "Over-ear headphones with soft cushions and a matte black finish.",
+    "image": "/images/1.jpg"
+  },
+  {
+    "id": "3",
+    "name": "Orbit Smartwatch",
+    "category": "Electronics",
+    "priceInPaise": 429900,
+    "description": "A round display paired with a lightweight white sport strap.",
+    "image": "/images/3.jpg"
+  },
+  {
+    "id": "2",
+    "name": "Velocity Runner",
+    "category": "Fashion",
+    "priceInPaise": 289900,
+    "description": "A breathable red knit upper with matching laces and a cushioned sole.",
+    "image": "/images/2.jpg"
+  },
+  {
+    "id": "6",
+    "name": "Sage Flask",
+    "category": "Home",
+    "priceInPaise": 89900,
+    "description": "A reusable bottle with a smooth green finish and a twist cap.",
+    "image": "/images/6.jpg"
+  },
+  {
+    "id": "9",
+    "name": "Instant Camera",
+    "category": "Electronics",
+    "priceInPaise": 649900,
+    "description": "A retro instant camera for pocket-sized prints.",
+    "image": "/images/9.jpg"
+  },
+  {
+    "id": "4",
+    "name": "Quilted Crossbody",
+    "category": "Accessories",
+    "priceInPaise": 249900,
+    "description": "A compact black shoulder bag with a gold-tone chain.",
+    "image": "/images/4.jpg"
+  },
+  {
+    "id": "5",
+    "name": "Sol Sunglasses",
+    "category": "Accessories",
+    "priceInPaise": 129900,
+    "description": "Slim metal frames with round tinted lenses.",
+    "image": "/images/5.jpg"
+  },
+  {
+    "id": "7",
+    "name": "Noir Eau de Parfum",
+    "category": "Beauty",
+    "priceInPaise": 339900,
+    "description": "A warm evening fragrance with woody base notes.",
+    "image": "/images/7.jpg"
+  },
+  {
+    "id": "8",
+    "name": "Air Notebook",
+    "category": "Electronics",
+    "priceInPaise": 5499900,
+    "description": "A slim silver notebook with a full-width keyboard.",
+    "image": "/images/8.jpg"
+  },
+  {
+    "id": "10",
+    "name": "Essential Crew",
+    "category": "Fashion",
+    "priceInPaise": 69900,
+    "description": "A classic white crew-neck tee with a relaxed fit.",
+    "image": "/images/10.jpg"
+  },
+  {
+    "id": "11",
+    "name": "Metro Backpack",
+    "category": "Accessories",
+    "priceInPaise": 189900,
+    "description": "A navy day pack with a separate front zip pocket.",
+    "image": "/images/11.jpg"
+  },
+  {
+    "id": "12",
+    "name": "Focus Headphones",
+    "category": "Electronics",
+    "priceInPaise": 399900,
+    "description": "Padded ear cups and an adjustable headband for long listening sessions.",
+    "image": "/images/12.jpg"
+  },
+  {
+    "id": "13",
+    "name": "Halo Pendant",
+    "category": "Home",
+    "priceInPaise": 149900,
+    "description": "A simple hanging lamp with a white shade for focused light.",
+    "image": "/images/13.jpg"
+  },
+  {
+    "id": "14",
+    "name": "Sunday Mug",
+    "category": "Home",
+    "priceInPaise": 39900,
+    "description": "A white ceramic mug with a generous curved handle.",
+    "image": "/images/14.jpg"
+  },
+  {
+    "id": "15",
+    "name": "Pace Trainer",
+    "category": "Fashion",
+    "priceInPaise": 329900,
+    "description": "All-black lace-up trainers with a sculpted sole.",
+    "image": "/images/15.jpg"
+  },
+  {
+    "id": "16",
+    "name": "Classic Chronograph",
+    "category": "Accessories",
+    "priceInPaise": 599900,
+    "description": "A traditional analogue watch with a brown strap.",
+    "image": "/images/16.jpg"
+  }
+]
