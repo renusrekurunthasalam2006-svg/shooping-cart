@@ -15,3 +15,18 @@ Build passed with existing router warnings. Vitest 12/12 passed including empty 
 
 ## Connected storefront · 19 December 2026
 Backend tsc passed. Vitest and Supertest passed three integration scenarios covering health, catalogue, bad IDs, malformed quantities, empty items, tampered totals, stale prices, concurrent and repeated submissions and receipt privacy. Concurrent requests produced 201 and 200 and one MongoDB row. Frontend build and 12 tests passed. Edge at 1440 and 390 px passed both node browser.mjs and node browser.mjs --connected. Connected receipt total was 349900 paise after refresh. Two persistent launcher starts returned 16 products each. Order persistence across process restarts was not separately tested. Postman and debugging exercises pending.
+
+## Final verification · 19 December 2026
+
+Windows, Node 22.19, local MongoDB, Edge headless. These results supersede earlier pending items.
+
+| Check | Result |
+|---|---|
+| Backend build and npm.cmd run postman | Passed. Newman executed 13 requests with 13 passing test scripts and no failures against a disposable database. |
+| Backend npm.cmd test | Six Supertest and Vitest scenarios passed on two consecutive runs, including restart and journal acknowledgement, quantities 1 and 99, malformed JSON, request size limits, invalid retry keys, bad PIN and email, repeated lines, changed prices and concurrent orders. |
+| Frontend npm.cmd run build -- --mode connected | Passed with existing React Router directive warnings. |
+| Frontend npm.cmd test | 12 of 12 passed. |
+| node browser.mjs --connected and node browser.mjs | Both passed at 1440 and 390 CSS pixels. Verified two adds, refresh, removal, validation, mock decline, retry, rapid resubmission and confirmation refresh. |
+| Seven isolated bug exercises | Each failed as expected and passed after correction. See BUG_FIXING_REPORT.md. |
+
+Newman executed the collection locally. The Postman desktop UI was not used. Edge widths simulate layouts and do not establish support across physical devices or other browsers. See the bug report for the initial failed checks and resulting fixes.

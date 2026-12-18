@@ -12,3 +12,6 @@ Codex implemented India-specific validation, simulated success and decline, and 
 
 ## Server and integration · 19 December 2026
 Codex added Express, Zod, Mongoose and Supertest and preserved catalogue IDs as SKUs. With no installed MongoDB service detected, the local launcher uses a managed MongoDB binary with ignored data files. The integration branch adds an opt-in Vite proxy and a hashed request fingerprint for client retries. The server compares expected totals and uniquely indexes retry keys. See TEST_REPORT.md for observed results.
+
+## Verification and handoff · 19 December 2026
+The student requested completion of the remaining work. Codex generated a Postman collection and ran it with Newman. Seven controlled faults were introduced and repaired in isolated Git branches. Additional tests exposed unchecked Zod UUID results and a restart durability issue. Codex corrected the guards, requested journal acknowledgement and verified the tests twice. The trainer guide and reports link conclusions to executable checks. No production payments or real customer details were needed.

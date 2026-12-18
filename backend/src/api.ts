@@ -17,7 +17,7 @@ const Order = model('Order',new Schema({
   address:{street:String,city:String,state:String,pin:String},
   lines:[{_id:false,productId:String,name:String,quantity:Number,unitPriceInPaise:Number,amount:Number}],
   total:Number, paymentStatus:String
-},{timestamps:true}))
+},{timestamps:true,writeConcern:{w:1,j:true}}))
 
 export async function prepare() {
   await Promise.all([Product.init(),Order.init()])
@@ -58,7 +58,7 @@ api.get('/products/:id',async (req,res) => {
 const projection = 'reference lines total paymentStatus -_id'
 api.get('/orders/:reference',async (req,res) => {
   res.set('Cache-Control','no-store')
-  if (!z.uuid().safeParse(req.params.reference)) return res.sendStatus(404)
+  if (!z.uuid().safeParse(req.params.reference).success) return res.sendStatus(404)
   const order = await Order.findOne({reference:req.params.reference},projection)
   if (!order) return res.sendStatus(404)
   res.json(order)
@@ -67,7 +67,7 @@ api.get('/orders/:reference',async (req,res) => {
 api.post('/orders',async (req,res) => {
   const key = req.get('Idempotency-Key')
   const parsed = checkout.safeParse(req.body)
-  if (!key || !z.uuid().safeParse(key) || !parsed.success) return res.sendStatus(400)
+  if (!key || !z.uuid().safeParse(key).success || !parsed.success) return res.sendStatus(400)
   const {items,customer,address,expectedTotal} = parsed.data
   const ids = items.map(i => i.productId)
   if (new Set(ids).size !== ids.length) return res.sendStatus(400)

@@ -1,0 +1,341 @@
+{
+  "info": {
+    "name": "Viora local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Health', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().database).to.eql('connected'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalogue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Catalogue', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().products.length).to.be.above(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Product', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.eql('1'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Malformed ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/bad"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Malformed ID', function () { pm.response.to.have.status(400);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown product",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unknown product', function () { pm.response.to.have.status(404);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Place order",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{retryKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Buyer\",\n    \"email\": \"buyer@example.com\",\n    \"phone\": \"9876543210\"\n  },\n  \"address\": {\n    \"street\": \"42 Example Road\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pin\": \"110001\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"1\",\n      \"quantity\": 2\n    }\n  ],\n  \"paymentMethod\": \"mock\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('retryKey',pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Place order', function () { pm.response.to.have.status(201); const receipt=pm.response.json(); pm.expect(receipt.total).to.eql(699800); pm.collectionVariables.set('reference',receipt.reference); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{retryKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Buyer\",\n    \"email\": \"buyer@example.com\",\n    \"phone\": \"9876543210\"\n  },\n  \"address\": {\n    \"street\": \"42 Example Road\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pin\": \"110001\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"1\",\n      \"quantity\": 2\n    }\n  ],\n  \"paymentMethod\": \"mock\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Replay', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().reference).to.eql(pm.collectionVariables.get('reference')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Changed request",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{retryKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Buyer\",\n    \"email\": \"buyer@example.com\",\n    \"phone\": \"9876543210\"\n  },\n  \"address\": {\n    \"street\": \"42 Example Road\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pin\": \"110001\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"1\",\n      \"quantity\": 3\n    }\n  ],\n  \"paymentMethod\": \"mock\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Changed request', function () { pm.response.to.have.status(409);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empty cart",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{retryKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Buyer\",\n    \"email\": \"buyer@example.com\",\n    \"phone\": \"9876543210\"\n  },\n  \"address\": {\n    \"street\": \"42 Example Road\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pin\": \"110001\"\n  },\n  \"items\": [],\n  \"paymentMethod\": \"mock\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Empty cart', function () { pm.response.to.have.status(400);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid quantity",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{retryKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Buyer\",\n    \"email\": \"buyer@example.com\",\n    \"phone\": \"9876543210\"\n  },\n  \"address\": {\n    \"street\": \"42 Example Road\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pin\": \"110001\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"1\",\n      \"quantity\": 0\n    }\n  ],\n  \"paymentMethod\": \"mock\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid quantity', function () { pm.response.to.have.status(400);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Price injection",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{retryKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Buyer\",\n    \"email\": \"buyer@example.com\",\n    \"phone\": \"9876543210\"\n  },\n  \"address\": {\n    \"street\": \"42 Example Road\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pin\": \"110001\"\n  },\n  \"items\": [\n    {\n      \"productId\": \"1\",\n      \"quantity\": 2\n    }\n  ],\n  \"paymentMethod\": \"mock\",\n  \"total\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Price injection', function () { pm.response.to.have.status(400);  });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/{{reference}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Confirmation', function () { pm.response.to.have.status(200); const r=pm.response.json(); pm.expect(r.total).to.eql(699800); pm.expect(r).not.to.have.property('customer'); pm.expect(r).not.to.have.property('address'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing receipt",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/orders/invalid"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Missing receipt', function () { pm.response.to.have.status(404);  });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

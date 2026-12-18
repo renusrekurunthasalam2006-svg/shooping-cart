@@ -1,5 +1,10 @@
-# shooping-cart
-A shopping cart application that performs crud operations and display the products !
+﻿# Viora shopping cart
+
+React and TypeScript storefront with Express, MongoDB and simulated guest checkout.
+
+[Quick demo](docs/DEMO_GUIDE.md) · [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [API and Postman](docs/API_DOCUMENTATION.md) · [Test results](docs/TEST_REPORT.md) · [Debugging exercises](docs/BUG_FIXING_REPORT.md) · [AI log](docs/AI_USAGE_LOG.md)
+
+Run the complete Postman collection against a temporary database with npm.cmd run postman from backend after installing dependencies. The JSON files in postman/ also import into Postman Desktop.
 
 ## Viora learning storefront
 
