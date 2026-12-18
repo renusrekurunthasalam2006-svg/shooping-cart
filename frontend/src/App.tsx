@@ -1,7 +1,7 @@
 ﻿import { Checkout, Confirmation } from './Checkout'
 import { AddButton, CartLink, CartPage, CartProvider } from './Cart'
 import { Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { products } from './products'
+import { products, price } from './products'
 
 const categories = ['All', ...new Set(products.map(p => p.category))]
 
