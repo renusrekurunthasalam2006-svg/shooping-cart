@@ -20,7 +20,7 @@ afterAll(async () => {
 
 test('ping and catalogue routes',async () => {
   await request(app).get('/api/health').expect(200,{status:'ok',database:'connected'})
-  const result = await request(app).get('/api/product').expect(200)
+  const result = await request(app).get('/api/products').expect(200)
   expect(result.body.products).toHaveLength(16)
   const detail = await request(app).get('/api/products/1').expect(200)
   expect(detail.body.priceInPaise).toBe(349900)
