@@ -65,7 +65,7 @@ api.get('/orders/:reference',async (req,res) => {
 })
 
 api.post('/orders',async (req,res) => {
-  const key = randomUUID()
+  const key = req.get('Idempotency-Key')
   const parsed = checkout.safeParse(req.body)
   if (!key || !z.uuid().safeParse(key) || !parsed.success) return res.sendStatus(400)
   const {items,customer,address,expectedTotal} = parsed.data
