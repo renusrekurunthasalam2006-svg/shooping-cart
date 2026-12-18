@@ -1,0 +1,12 @@
+﻿.checkout fieldset{min-width:0;margin:0;background:white;border:1px solid #e6e6f0;border-radius:18px;padding:24px}
+.checkout input,.checkout select{margin:4px 0 0;padding:10px;border:1px solid #c9ccdb;border-radius:9px;font:inherit;width:100%}
+.checkout input[aria-invalid=true]{border-color:#ad2351}
+.checkout label{font-size:15px}
+.checkout .issue,.checkout [role=alert]{color:#a1254c;font-size:14px}
+.checkout .issue{margin-bottom:14px}
+.checkout aside+aside,.checkout button,.receipt a{margin-top:18px}
+.checkout .heading,.receipt .heading{gap:12px}
+.checkout b,.receipt b{white-space:nowrap}
+.receipt{max-width:570px;overflow-wrap:anywhere}
+.receipt a,.checkout-link{display:block}
+.checkout-link{padding:12px;border-radius:10px;text-align:center}

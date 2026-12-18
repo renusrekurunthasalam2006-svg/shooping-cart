@@ -6,3 +6,6 @@ npm 10 encountered an internal edgesOut error resolving Vitest 4. Retrying with 
 
 ## Cart · 19 December 2026
 Codex implemented the approved cart milestone using Context and a reducer. Product IDs key the quantities, so duplicate adds update one entry. Prices are derived from the sample catalogue. TypeScript reported TS1261 because Windows resolved ./Cart to cart.ts. Renaming the logic module to cartReducer.ts removed the ambiguity. The build, component tests and Edge checks passed.
+
+## Demo checkout · 19 December 2026
+Codex implemented India-specific validation, simulated success and decline, and tab-scoped receipt storage. A synchronous lock prevents double submits during mock processing. Server-side duplicate protection remains separate. See TEST_REPORT.md.

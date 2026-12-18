@@ -5,7 +5,7 @@ import { price } from './products'
 
 const Context = createContext<{cart: Cart, dispatch: Dispatch<Action>} | null>(null)
 
-function useCart() {
+export function useCart() {
   const value = useContext(Context)
   if (!value) throw new Error('CartProvider is missing')
   return value
@@ -80,6 +80,7 @@ export function CartPage() {
         <p className="heading">Subtotal ({count}) <b>{price(total)}</b></p>
         <p className="heading">Delivery <b>Free</b></p>
         <strong className="heading">Total <span>{price(total)}</span></strong>
+        <Link className="primary checkout-link" to="/checkout">Checkout</Link>
       </aside>
     </div>}
   </article>

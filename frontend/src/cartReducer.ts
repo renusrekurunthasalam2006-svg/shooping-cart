@@ -1,7 +1,7 @@
 ﻿import { products } from './products'
 
 export type Cart = Record<string, number>
-export type Action = { type: 'add' | 'decrease' | 'remove', id: string }
+export type Action = { type: 'clear' } | { type: 'add' | 'decrease' | 'remove', id: string }
 export const limit = 99
 export const storageKey = 'viora.cart.v1'
 
@@ -20,7 +20,9 @@ export function restore(raw: string | null): Cart {
   }
 }
 
-export function reducer(cart: Cart, { type, id }: Action): Cart {
+export function reducer(cart: Cart, action: Action): Cart {
+  if (action.type === 'clear') return {}
+  const { type, id } = action
   if (!products.some(p => p.id === id)) return cart
   const quantity = cart[id] ?? 0
   if (type === 'add') return { ...cart, [id]: Math.min(limit, quantity + 1) }
