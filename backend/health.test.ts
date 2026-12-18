@@ -10,7 +10,7 @@ let db: MongoMemoryServer | undefined
 beforeAll(async () => {
   await request(app).get('/api/health').expect(503)
   db = await MongoMemoryServer.create()
-  await mongoose.connect('mongodb://127.0.0.1:1/viora',{serverSelectionTimeoutMS:800})
+  await mongoose.connect(db.getUri())
   await prepare()
 },1200000)
 afterAll(async () => {
