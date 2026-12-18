@@ -1,4 +1,5 @@
-﻿import { Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
+﻿import { AddButton, CartLink, CartPage, CartProvider } from './Cart'
+import { Link, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { products, price } from './products'
 
 const categories = ['All', ...new Set(products.map(p => p.category))]
@@ -58,19 +59,20 @@ function Details() {
     {item ? <div className="detail">
       <img src={item.image} alt={item.name} />
       <section><small>{item.category}</small><h1>{item.name}</h1>
-        <strong>{price(item.priceInPaise)}</strong><p>{item.description}</p>
+        <strong>{price(item.priceInPaise)}</strong><p>{item.description}</p><AddButton id={item.id} />
       </section>
     </div> : <h1>Product not found</h1>}
   </article>
 }
 
 export default function App() {
-  return <>
-    <header><nav><Link to="/"><i aria-hidden="true">V</i>Viora</Link><Link to="/">Shop</Link></nav></header>
+  return <CartProvider>
+    <header><nav><Link to="/"><i aria-hidden="true">V</i>Viora</Link><Link to="/">Shop</Link><CartLink /></nav></header>
     <Routes>
+      <Route path="/cart" element={<CartPage />} />
       <Route path="/" element={<Catalogue />} />
       <Route path="/products/:id" element={<Details />} />
       <Route path="*" element={<article>Page not found · <Link to="/">Shop</Link></article>} />
     </Routes>
-  </>
+  </CartProvider>
 }

@@ -20,6 +20,17 @@ try {
       await page.getByText(/Over-ear/).waitFor()
       await page.getByText(/Back to products/).click()
       assert.equal(await page.getByRole('searchbox').inputValue(),'studio')
+      await page.locator('.card').click()
+      await page.getByText('Add to cart').dblclick()
+      await page.getByRole('link',{name:'Cart 2'}).click()
+      await page.reload()
+      await page.locator('.line').waitFor()
+      assert.equal(await page.locator('.line').count(),1)
+      assert.equal(await page.locator('output').innerText(),'2')
+      assert.equal(await page.locator('aside strong span').innerText(),'₹6,998')
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await page.getByLabel('Remove Studio Wireless').click()
+      await page.getByText('Your cart is empty').waitFor()
       console.log(width,'passed')
     }
   } finally { await browser.close() }
