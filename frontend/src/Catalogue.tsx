@@ -1,4 +1,7 @@
-﻿import { useState } from 'react'
+﻿import { useState, useEffect, useRef } from 'react'
+import { useCart } from './Cart'
+import { limit } from './cartReducer'
+import './catalogue.css'
 import { Link, useSearchParams } from 'react-router-dom'
 import { products, price } from './products'
 
@@ -19,6 +22,14 @@ export function describe(p:Product) {
 }
 
 export function Catalogue() {
+  const {cart,dispatch} = useCart()
+  const drawer = useRef<HTMLDialogElement>(null)
+  const [mobile,setMobile] = useState(()=>window.innerWidth<620)
+  useEffect(()=>{
+    const resize = () => setMobile(window.innerWidth<620)
+    window.addEventListener('resize',resize)
+    return ()=>window.removeEventListener('resize',resize)
+  },[])
   const [params,setParams] = useSearchParams()
   const [warning,setWarning] = useState(false)
   const [saved,setSaved] = useState<string[]>(()=>{
@@ -67,27 +78,45 @@ export function Catalogue() {
       </select>
     </label>
   }
+  const chips = [
+    ['category',get('category')],['q',query],['min','From ₹'+get('min')],['max','Up to ₹'+get('max')],
+    ['discount',get('discount')+'% off & up'],['rating',get('rating')+' ★ & up'],
+    ['offer',get('offer')==='sale'?'On sale':'Save ₹1,000+']
+  ].filter(([key])=>get(key))
+  const search = <input aria-label="Search products" type="search" placeholder="Search products…" value={query} onChange={e=>update('q',e.target.value)} />
+  const filters = <>
+    <div className="filter-title">
+      <h2>Filters</h2>
+      <button className="reset" onClick={()=>setParams(onlySaved?{saved:'1'}:{})}>Clear filters</button>
+      {mobile && <button className="dismiss" aria-label="Close filters" onClick={()=>drawer.current?.close()}>×</button>}
+    </div>
+    {!mobile && search}
+    <fieldset>
+      <legend>Price range</legend>
+      <div className="bounds">{['min','max'].map(k=><label key={k}>{k==='min'?'Min ₹':'Max ₹'}
+        <input type="number" min="0" placeholder={k==='min'?'0':'Any'} value={get(k)}
+          onChange={e=>update(k,e.target.value)} />
+      </label>)}</div>
+    </fieldset>
+    {select('discount','Discount',[['','Any discount'],...['10','20','30','40','50'].map(n=>[n,n+'% or more'])])}
+    {select('rating','Rating',[['','Any rating'],['4.5','4.5 ★ & up'],['4','4 ★ & up'],['3','3 ★ & up']])}
+    {select('offer','Offers',[['','All products'],['sale','On sale'],['save','Save ₹1,000 or more']])}
+    <h2>Categories</h2>
+    <div className="options">{['All',...new Set(products.map(p=>p.category))].map(c=>
+      <button key={c} aria-pressed={selected===c} onClick={()=>update('category',c==='All'?'':c)}>
+        {c}<span>{c==='All'?products.length:products.filter(p=>p.category===c).length}</span>
+      </button>)}</div>
+    {mobile && <button className="primary show-results" onClick={()=>drawer.current?.close()}>Show {visible.length} {visible.length===1?'result':'results'}</button>}
+  </>
   return <main className="catalogue">
-    <aside>
-      <label htmlFor="search">Search</label>
-      <input id="search" type="search" placeholder="Search products…" value={query} onChange={e=>update('q',e.target.value)} />
-      <h2>Categories</h2>
-      <div className="options">{['All',...new Set(products.map(p=>p.category))].map(c=>
-        <button key={c} aria-pressed={selected===c} onClick={()=>update('category',c==='All'?'':c)}>
-          {c}<span>{c==='All'?products.length:products.filter(p=>p.category===c).length}</span>
-        </button>)}</div>
-      <details open={typeof matchMedia==='undefined'||matchMedia('(min-width:761px)').matches}>
-        <summary>Price, rating &amp; offers</summary>
-        <div className="bounds">{['min','max'].map(k=><label key={k}>{k==='min'?'Min ₹':'Max ₹'}
-          <input type="number" min="0" placeholder={k==='min'?'0':'Any'} value={get(k)}
-            onChange={e=>update(k,e.target.value)} />
-        </label>)}</div>
-        {select('rating','Rating',[['','Any rating'],['4.5','4.5 ★ & up'],['4','4 ★ & up'],['3','3 ★ & up']])}
-        {select('discount','Discount',[['','Any discount'],...['10','20','30','40','50'].map(n=>[n,n+'% or more'])])}
-        {select('offer','Offers',[['','All products'],['sale','On sale'],['save','Save ₹1,000 or more']])}
-      </details>
-      <button className="clear" onClick={()=>setParams({})}>Clear filters</button>
-    </aside>
+    {mobile ? <div className="filter-bar">
+      {search}
+      <button className="open-filters" onClick={()=>drawer.current?.showModal()} aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M1 4h18M4 10h12M7 16h6"/></svg>
+        Filters {chips.length || ''}
+      </button>
+      <dialog ref={drawer} className="filter-panel" aria-label="Shopping filters">{filters}</dialog>
+    </div> : <aside className="filter-panel" aria-label="Shopping filters">{filters}</aside>}
     <section>
       <div className="heading">
         <div><h1>{onlySaved?'Wishlist':selected+' products'}</h1>
@@ -95,6 +124,14 @@ export function Catalogue() {
         </div>
         {select('sort','Sort by',[['','Featured'],['low','Price: low to high'],['high','Price: high to low'],['rating','Top rated'],['deal','Biggest discount']])}
       </div>
+      <div className="shortcuts" aria-label="Quick filters">
+        {mobile && <button onClick={()=>drawer.current?.showModal()}>Price &amp; offers</button>}
+        {[['discount','30','30% off & up'],['rating','4.5','★ 4.5 & up'],['max','1000','Up to ₹1,000']].map(([key,value,label])=>
+          <button key={key} aria-pressed={get(key)===value}
+            onClick={()=>update(key,get(key)===value?'':value)}>{label}</button>)}
+      </div>
+      {chips.length>0 && <div className="chips">{chips.map(([key,label])=>
+        <button key={key} aria-label={'Remove '+label} onClick={()=>update(key,'')}>{label} ×</button>)}</div>}
       {warning && <p role="alert">Browser storage unavailable. Your wishlist may be lost.</p>}
       {min>max ? <p>Minimum price must be below or equal to maximum price.</p> :
         !visible.length && <p>{onlySaved && !saved.length?'Save products with the heart button to see them here.':'No products found. Try a different search or clear filters.'}</p>}
@@ -110,6 +147,10 @@ export function Catalogue() {
             </div>
             {p.rating>0 && <div className="stars">★ {p.rating.toFixed(1)} <span>· Free delivery</span></div>}
           </Link>
+          <button className="quick-add" aria-label={'Add '+p.name+' to cart'} disabled={cart[p.id]===limit}
+            onClick={()=>dispatch({type:'add',id:p.id})}>
+            {cart[p.id]===limit?'Limit reached':cart[p.id]?'Add another · '+cart[p.id]+' in cart':'+ Add to cart'}
+          </button>
           <button className="heart" aria-label={'Save '+p.name} aria-pressed={liked} onClick={()=>toggle(p.id)}>{liked?'♥':'♡'}</button>
         </div>
       })}</div>

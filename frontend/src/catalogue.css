@@ -1,0 +1,52 @@
+﻿main.catalogue{grid-template-columns:248px minmax(0,1fr);gap:28px;margin-top:24px;padding-bottom:48px}
+.catalogue .filter-panel{background:white;border:1px solid #e4e3ef;border-radius:16px;padding:16px;color:#191833;box-shadow:0 4px 24px #38316306}
+.catalogue aside.filter-panel{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
+.catalogue .filter-title,.catalogue .filter-bar{display:flex;align-items:center;gap:8px}
+.catalogue .filter-panel h2{display:block;font-size:15px}
+.catalogue .filter-title h2{font-size:20px}
+.catalogue .filter-title button{margin:0;width:auto;padding:5px;background:white;color:#5c38b7}
+.catalogue .filter-title .reset{margin-left:auto;font-size:13px}
+.catalogue .filter-panel fieldset{border:0;min-width:0;padding:0;margin:0}
+.catalogue .filter-panel legend{font-weight:650;font-size:14px;padding:0;margin-bottom:4px}
+.catalogue .filter-panel input[type=search]{background:#f8f8fd;margin:10px 0 14px}
+.catalogue .bounds label{font-size:12px;color:#555875;flex:1;min-width:0}
+.catalogue .bounds input,.catalogue .filter-panel select{margin:3px 0 10px;padding:7px;color:#343152}
+.catalogue .filter-panel>label{display:block;font-weight:650}
+.catalogue .filter-panel>h2{border-top:1px solid #ededf3;padding-top:10px}
+.catalogue .filter-panel .options{display:block}
+.catalogue .options button{margin:2px 0;padding:7px 8px;width:100%;font-size:14px}
+.catalogue .options button span{display:inline;font-size:12px}
+.catalogue .heading{margin-bottom:12px}
+.catalogue .shortcuts,.catalogue .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.catalogue :is(.shortcuts,.chips) button{width:auto;border:1px solid #dfdfec;border-radius:22px;font-size:13px;font-weight:600;padding:7px 12px;margin:0;overflow-wrap:anywhere}
+.catalogue .shortcuts button[aria-pressed=true],.catalogue .chips button{background:#efeaff;color:#5329ad;border-color:#d3bffa}
+.catalogue .chips button{font-size:12px;padding:4px 9px}
+.catalogue .tile{background:white;border:1px solid #e2e3ed;border-radius:17px;display:flex;flex-direction:column;overflow:hidden}
+.catalogue .tile:hover{border-color:#ccbcfa;box-shadow:0 5px 16px #2824510e}
+.catalogue .tile .card{height:auto;flex:1;width:100%;border:0;box-shadow:none;border-radius:0;padding-bottom:12px}
+.catalogue .quick-add,.catalogue .open-filters{width:auto;background:#f0ebff;color:#5022aa;justify-content:center;gap:6px;font-weight:650}
+.catalogue .quick-add{margin:0 12px 12px;font-size:14px;min-height:40px}
+.catalogue .quick-add:hover,.catalogue .open-filters{background:#6037c8;color:white}
+@media(min-width:620px) and (max-width:930px){
+  main.catalogue{width:96%;grid-template-columns:204px minmax(0,1fr);gap:14px}
+  .catalogue .filter-panel{padding:12px}
+  .catalogue .grid{gap:12px}
+  .catalogue .heading label{width:auto}
+  .catalogue .heading h1{font-size:24px}
+  .catalogue .heading select{max-width:152px}
+}
+@media(max-width:619px){
+  main.catalogue{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:10px}
+  .catalogue .filter-bar{position:sticky;top:0;z-index:3;background:#f8f9fd;padding:8px 0}
+  .catalogue .filter-bar>input,.catalogue .open-filters{margin:0;min-width:0;height:42px}
+  .catalogue .open-filters{flex-shrink:0}
+  .catalogue dialog.filter-panel{position:fixed;inset:0 auto 0 0;margin:0;border-radius:0 18px 18px 0;width:min(90vw,354px);max-width:100%;height:100dvh;max-height:100dvh;overflow-y:auto}
+  .catalogue dialog::backdrop{background:#17133270}
+  body:has(dialog[open]){overflow:hidden}
+  .catalogue .show-results{position:sticky;bottom:0;margin-top:12px}
+  .catalogue .filter-title .dismiss{font-size:24px}
+  .catalogue .heading label{width:auto;font-size:13px}
+  .catalogue .heading select{width:126px}
+  .catalogue .quick-add{margin:0 8px 8px;font-size:13px}
+  .catalogue .shortcuts button{font-size:12px;padding:6px 9px}
+}

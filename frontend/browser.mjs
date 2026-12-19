@@ -11,13 +11,22 @@ await server.listen()
 try {
   const browser = await chromium.launch({channel:'msedge'})
   try {
-    for (const width of [1440,390]) {
+    for (const width of [1440,740,390]) {
       const page = await browser.newPage({viewport:{width,height:900}})
       await page.goto(server.resolvedUrls.local[0])
       await page.waitForSelector('.card')
       assert.equal(await page.locator('.card').count(),16)
       await page.evaluate(() => Promise.all([...document.images].map(i => i.decode())))
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      if (width>=620) {
+        const panel = await page.locator('aside.filter-panel').boundingBox()
+        const grid = await page.locator('.grid').boundingBox()
+        assert(panel && grid && panel.x+panel.width<=grid.x)
+        for (const name of ['Discount','Rating','Offers']) assert(await page.getByLabel(name,{exact:true}).isVisible())
+      }
+      await page.getByRole('button',{name:'30% off & up',exact:true}).click()
+      await page.getByRole('button',{name:'Remove 30% off & up'}).click()
+      assert.equal(await page.locator('.card').count(),16)
       await page.getByRole('searchbox').fill('studio')
       await page.locator('.card').click()
       await page.reload()
@@ -98,18 +107,23 @@ try {
       await page.getByText('View receipt').click()
       await page.getByText('Order confirmed').waitFor()
       await page.getByRole('link',{name:'Shop',exact:true}).click()
-      if (width===390) await page.locator('summary').click()
+      if (width===390) await page.getByRole('button',{name:'Filters',exact:true}).click()
       await page.getByLabel('Max ₹').fill('3499')
       await page.getByLabel('Rating',{exact:true}).selectOption('4.5')
       await page.getByLabel('Discount',{exact:true}).selectOption('30')
       await page.getByLabel('Offers',{exact:true}).selectOption('save')
+      if (width===390 && await page.locator('dialog[open]').count()) await page.getByText('Show 1 result',{exact:true}).click()
       await page.getByText('1 result',{exact:true}).waitFor()
       await page.getByLabel('Save Studio Wireless').click()
       await page.getByText('Wishlist',{exact:true}).first().click()
       await page.reload()
+      if (width===390 && await page.locator('dialog[open]').count()) await page.getByText('Show 1 result',{exact:true}).click()
       await page.getByText('1 result',{exact:true}).waitFor()
       assert.equal(await page.locator('.card h2').innerText(),'Studio Wireless')
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await page.getByLabel('Add Studio Wireless to cart').dblclick()
+      await page.getByRole('link',{name:'Cart 2'}).click()
+      assert.equal(await page.locator('aside strong span').innerText(),'₹6,998')
       console.log(width,'passed')
     }
   } finally { await browser.close() }

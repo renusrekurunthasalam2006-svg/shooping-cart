@@ -36,3 +36,6 @@ Connected build passed with existing React Router directive warnings. Vitest pas
 
 ## Static tracking
 Connected build and all 16 frontend tests passed. Edge verified the same order ID on confirmation, tracking and history after refresh in both modes at 1440 and 390 px. An older demo receipt remained at Order placed with four pending steps. Saving the same ID twice produced one entry.
+
+## Catalogue sidebar
+Connected build and all 16 frontend tests passed. Edge passed both modes at 1440, 740 and 390 pixels. Verified sidebar position on larger widths, mobile drawer, filter removal, quick-add total of ₹6,998, checkout and static tracking. Inspected the live 740-pixel preview.

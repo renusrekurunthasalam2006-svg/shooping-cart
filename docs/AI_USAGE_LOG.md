@@ -21,3 +21,6 @@ Codex added browser-scoped guest history, reference lookup, a simulated tracking
 
 ## Static tracking
 Codex reused the existing receipt reference as the displayed Order ID, added a copy control and direct links from checkout confirmation, and replaced elapsed-time simulation with a fixed timeline. No database migration or pricing change was needed.
+
+## Responsive filters
+Codex reproduced hidden controls at 740 pixels. The catalogue now uses a persistent sidebar from 620 pixels and a native filter dialog on phones. Quick-add reuses the cart reducer. No changes to order processing or MongoDB were required.
