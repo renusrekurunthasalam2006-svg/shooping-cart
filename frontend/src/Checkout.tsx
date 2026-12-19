@@ -1,4 +1,5 @@
-﻿import { connected, placeOrder } from './api'
+﻿import { remember } from './Orders'
+import { connected, placeOrder } from './api'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useCart } from './Cart'
@@ -28,7 +29,7 @@ export function validate(data: FormData) {
   return errors
 }
 
-type Receipt = { lines: {name:string, quantity:number, amount:number}[], total:number }
+type Receipt = { createdAt?:string, lines: {name:string, quantity:number, amount:number}[], total:number }
 
 function Summary({lines,total}: Receipt) {
   return <aside>
@@ -78,9 +79,10 @@ export function Checkout() {
         reference = await placeOrder(data,lines.map(({id,quantity}) => ({productId:id,quantity})),total)
       } else {
         reference = crypto.randomUUID()
-        const receipt: Receipt = {total, lines: lines.map(({name,quantity,amount}) => ({name,quantity,amount}))}
+        const receipt = {total, createdAt:new Date().toISOString(), lines: lines.map(({id,name,quantity,amount}) => ({productId:id,name,quantity,amount}))}
         sessionStorage.setItem('receipt.' + reference, JSON.stringify(receipt))
       }
+      remember(reference)
       dispatch({type:'clear'})
       navigate('/order-confirmation/' + reference, {replace:true})
     } catch {
@@ -166,6 +168,7 @@ export function Confirmation() {
       <p>Mock payment successful. No money was charged.</p>
       <p>Order reference · {reference}</p>
       <Summary {...receipt} />
+      <Link to={'/track/'+reference}>Track order</Link>
     </> : <h1>Order not found</h1>}
     <Link to="/">Continue shopping</Link>
   </article>

@@ -15,3 +15,6 @@ Codex added Express, Zod, Mongoose and Supertest and preserved catalogue IDs as 
 
 ## Verification and handoff · 19 December 2026
 The student requested completion of the remaining work. Codex generated a Postman collection and ran it with Newman. Seven controlled faults were introduced and repaired in isolated Git branches. Additional tests exposed unchecked Zod UUID results and a restart durability issue. Codex corrected the guards, requested journal acknowledgement and verified the tests twice. The trainer guide and reports link conclusions to executable checks. No production payments or real customer details were needed.
+
+## Shopping tools
+Codex added browser-scoped guest history, reference lookup, a simulated tracking timeline, a wishlist and combined marketplace filters. Existing prices and order creation were preserved. Ratings and comparison prices are sample data. The test report records isolated database and browser checks.

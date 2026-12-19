@@ -105,3 +105,13 @@ test('receipt survives price changes and database restart', async () => {
   expect(current.body.priceInPaise).toBe(12345)
   await mongoose.connection.collection('products').updateOne({sku:'1'},{$set:{priceInPaise:349900}})
 },60000)
+
+test('tracking requires a receipt reference and excludes customer details', async () => {
+  const receipt = await post(randomUUID(),body).expect(201)
+  const result = await request(app).get('/api/orders/'+receipt.body.reference+'/tracking').expect(200)
+  expect(Object.keys(result.body).sort()).toEqual(['createdAt','lines','total'])
+  expect(result.body.total).toBe(699800)
+  expect(Date.parse(result.body.createdAt)).toBeGreaterThan(0)
+  await request(app).get('/api/orders/'+randomUUID()+'/tracking').expect(404)
+  await request(app).get('/api/orders/bad/tracking').expect(404)
+})

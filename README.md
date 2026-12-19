@@ -54,3 +54,11 @@ flowchart LR
 ```
 
 React loads GET /api/products and selects detail pages from that catalogue. GET /api/products/:id also supports independent API clients. Checkout sends IDs, quantities, customer, address and an expected total to POST /api/orders. The server calculates in paise from its own products and rejects price mismatches. A unique Idempotency-Key prevents duplicate writes on retries. GET /api/orders/:reference returns the saved receipt without delivery or contact data. Treat receipt links as private. A simulated decline stops before submission.
+
+## Shopping tools
+
+Restart the backend with npm.cmd run local after updating to load the tracking route. Keep the same frontend origin for local history. Open Orders to track a purchase, revisit a receipt or open a product again. To link an older connected purchase, open viora → orders → Documents in Compass and copy the reference field into Track by reference. Keep references private. Forget on this device removes the browser entry only.
+
+Connected mode saves receipt references in local storage for this browser profile. Demo orders last only in the current tab. Tracking uses GET /api/orders/:reference/tracking and simulates one stage per day from creation. There is no courier integration.
+
+Use the heart to save items. Price bounds are inclusive. Rating and list price data are illustrative. The offer filter compares sample list prices with actual selling prices. No extra discount is applied at checkout.

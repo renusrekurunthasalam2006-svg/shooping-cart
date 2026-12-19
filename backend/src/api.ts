@@ -100,3 +100,11 @@ api.post('/orders',async (req,res) => {
   }
   res.status(201).json(receipt)
 })
+
+api.get('/orders/:reference/tracking',async (req,res) => {
+  res.set('Cache-Control','no-store')
+  if (!z.uuid().safeParse(req.params.reference).success) return res.sendStatus(404)
+  const shipment = await Order.findOne({reference:req.params.reference},'createdAt lines total -_id').lean()
+  if (!shipment) return res.sendStatus(404)
+  res.json(shipment)
+})
