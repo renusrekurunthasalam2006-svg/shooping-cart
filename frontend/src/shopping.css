@@ -57,3 +57,11 @@ header nav svg{display:none}
 .purchase img{max-width:64px}
 .order-actions .quiet{margin:0;padding:6px}
 }
+
+.order-id{background:#f0edff;padding:14px;border-radius:12px;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.order-id code{user-select:all;overflow-wrap:anywhere;color:#482694;font-size:14px}
+.order-id button{width:auto;padding:6px 12px;margin:0;color:#5526b2;background:white;font-weight:600}
+.order-id span:empty{display:none}
+.receipt .receipt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:20px 0}
+.receipt .receipt-actions a{margin:0;text-align:center;border-radius:10px}
+.receipt .receipt-actions .primary{width:auto;padding:12px 24px}

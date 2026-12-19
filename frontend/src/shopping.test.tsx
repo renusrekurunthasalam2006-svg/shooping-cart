@@ -3,7 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
-import { progress } from './Orders'
+import { remember } from './Orders'
 
 afterEach(()=>{cleanup();localStorage.clear();sessionStorage.clear()})
 function open(path:string) {
@@ -30,15 +30,22 @@ test('wishlist toggles without navigating and persists across remount',async ()=
   await user.click(screen.getByLabelText('Save Studio Wireless'))
   expect(screen.getByText(/Save products with/)).toBeTruthy()
 })
-test('tracking advances daily and stays delivered',()=>{
-  const start = '2026-01-01T00:00:00Z'
-  for(const d of [-1,0,0.9,1,2,3,4,99]) {
-    expect(progress(start,Date.parse(start)+d*86400000)).toBe(Math.max(0,Math.min(4,Math.floor(d))))
-  }
+test('old orders stay placed and repeated ID saves produce one history entry',async ()=>{
+  const id='aeba1324-7632-4745-91c6-42f8859ba302'
+  sessionStorage.setItem('receipt.'+id,JSON.stringify({
+    createdAt:'2020-01-01T00:00:00Z',lines:[{name:'Test',quantity:2,amount:600}],total:600
+  }))
+  remember(id)
+  remember(id)
+  const user=open('/orders')
+  expect(await screen.findByText(id)).toBeTruthy()
+  await user.click(screen.getByText('Track order'))
+  expect(await screen.findByText(/Order placed ·/)).toBeTruthy()
+  expect(screen.getAllByText(/· Pending/)).toHaveLength(4)
 })
 test('history rejects invalid references',async ()=>{
   const user=open('/orders')
-  await user.type(screen.getByLabelText('Order reference'),'wrong')
-  await user.click(screen.getByText('Track by reference'))
-  expect(screen.getByRole('alert').textContent).toMatch(/complete order reference/)
+  await user.type(screen.getByLabelText('Order ID'),'wrong')
+  await user.click(screen.getByText('Track by ID'))
+  expect(screen.getByRole('alert').textContent).toMatch(/complete order ID/)
 })

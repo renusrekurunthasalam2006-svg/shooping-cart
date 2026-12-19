@@ -18,3 +18,6 @@ The student requested completion of the remaining work. Codex generated a Postma
 
 ## Shopping tools
 Codex added browser-scoped guest history, reference lookup, a simulated tracking timeline, a wishlist and combined marketplace filters. Existing prices and order creation were preserved. Ratings and comparison prices are sample data. The test report records isolated database and browser checks.
+
+## Static tracking
+Codex reused the existing receipt reference as the displayed Order ID, added a copy control and direct links from checkout confirmation, and replaced elapsed-time simulation with a fixed timeline. No database migration or pricing change was needed.

@@ -33,3 +33,6 @@ Newman executed the collection locally. The Postman desktop UI was not used. Edg
 
 ## Shopping tools regression
 Connected build passed with existing React Router directive warnings. Vitest passed 16 frontend tests and 7 backend tests. Newman passed 13 existing assertions. Edge at 1440 and 390 px passed in connected and demo modes. Checks included two-unit pricing through receipt, order history after refresh, simulated tracking, forgetting and restoring by reference, combined filters and wishlist persistence. The first exact rating label lookup timed out. Explicit select labels fixed the issue on rerun.
+
+## Static tracking
+Connected build and all 16 frontend tests passed. Edge verified the same order ID on confirmation, tracking and history after refresh in both modes at 1440 and 390 px. An older demo receipt remained at Order placed with four pending steps. Saving the same ID twice produced one entry.

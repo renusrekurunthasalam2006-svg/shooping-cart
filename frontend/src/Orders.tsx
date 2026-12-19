@@ -25,16 +25,28 @@ type Shipment = {
 }
 
 const stages = ['Order placed','Packed','Shipped','Out for delivery','Delivered']
-const day = 86400000
-export function progress(createdAt:string, now=Date.now()) {
-  return Math.max(0,Math.min(4,Math.floor((now-Date.parse(createdAt))/day)))
+export function OrderId({reference}:{reference:string}) {
+  const [feedback,setFeedback] = useState('')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(reference)
+      setFeedback('Copied')
+    } catch { setFeedback('Select the ID to copy it manually.') }
+  }
+  return <div className="order-id">
+    <b>Order ID</b>
+    <code>{reference}</code>
+    <button type="button" onClick={copy}>Copy ID</button>
+    <span aria-live="polite">{feedback}</span>
+  </div>
 }
+
 function date(time:number) {
   return new Date(time).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})
 }
 
 async function lookup(ref:string): Promise<Shipment> {
-  if (!valid(ref)) throw Error('Enter the complete order reference.')
+  if (!valid(ref)) throw Error('Enter the complete order ID.')
   if (connected) {
     const response = await fetch('/api/orders/'+ref+'/tracking')
     if (response.status === 404) throw Error('Order not found. Check the reference and server version.')
@@ -50,27 +62,24 @@ async function lookup(ref:string): Promise<Shipment> {
 function OrderCard({reference,full=false,forget}:{reference:string,full?:boolean,forget?:()=>void}) {
   const [data,setData] = useState<Shipment>()
   const [message,setMessage] = useState('')
-  const [now,setNow] = useState(Date.now)
   const [retry,setRetry] = useState(0)
   useEffect(()=>{
     let active = true
-    const clock = setInterval(()=>setNow(Date.now()),60000)
     lookup(reference).then(result=>{
       if (!active) return
       setData(result)
       if (full) remember(reference)
     }).catch(error=>{ if (active) setMessage(error.message) })
-    return ()=>{active=false; clearInterval(clock)}
+    return ()=>{active=false}
   },[reference,full,retry])
   const remove = forget && <button className="quiet" onClick={forget}>Forget on this device</button>
   if (!data) return <aside>{message || 'Loading order…'}{message && <>
     <button onClick={()=>{setMessage('');setRetry(retry+1)}}>Retry</button>{remove}
   </>}</aside>
-  const step = progress(data.createdAt,now)
   const start = Date.parse(data.createdAt)
   return <aside className="order-panel">
-    <div className="heading"><b>{date(start)}</b><em>{stages[step]}</em></div>
-    <p>Order · {reference}</p>
+    <div className="heading"><b>{date(start)}</b><em>{stages[0]}</em></div>
+    <OrderId reference={reference} />
     {data.lines.map(line=>{
       const product = products.find(p=>p.id===line.productId)
       return <div className="purchase" key={line.productId ?? line.name}>
@@ -83,9 +92,9 @@ function OrderCard({reference,full=false,forget}:{reference:string,full?:boolean
     })}
     <strong>Total {price(data.total)}</strong>
     {full && <>
-      <h2>{step===4 ? 'Delivered' : 'Estimated delivery'} · {date(start+4*day)}</h2>
-      <ol>{stages.map((label,i)=><li key={label} className={i<=step?'done':''} aria-current={i===step?'step':undefined}>
-        {label} · {date(start+i*day)}
+      <h2>Delivery progress</h2>
+      <ol>{stages.map((label,i)=><li key={label} className={i===0?'done':''} aria-current={i===0?'step':undefined}>
+        {label} · {i===0 ? date(start) : 'Pending'}
       </li>)}</ol>
     </>}
     <div className="order-actions">
@@ -103,17 +112,17 @@ export function Orders() {
   return <article className="orders">
     {reference && <Link to="/orders">← My orders</Link>}
     <h1>{reference ? 'Track order' : 'My orders'}</h1>
-    <p>Simulated delivery · One stage per day. No physical shipment.</p>
+    <p>Static demo tracking · No live courier updates.</p>
     {reference ? <OrderCard key={reference} reference={reference} full /> : <>
-      <p>{connected ? 'History is saved in this browser. Anyone using this profile can see these receipts.' : 'Demo history is available in this tab only.'} Add an earlier order with its private reference.</p>
+      <p>{connected ? 'History is saved in this browser. Anyone using this profile can see these receipts.' : 'Demo history is available in this tab only.'} New orders appear automatically. Use an order ID to look up an earlier purchase.</p>
       <form onSubmit={e=>{
         e.preventDefault()
         const ref = String(new FormData(e.currentTarget).get('reference')).trim().toLowerCase()
         if (valid(ref)) navigate('/track/'+ref)
-        else setError('Enter the complete order reference from your receipt.')
+        else setError('Enter the complete order ID from your receipt.')
       }}>
-        <input aria-label="Order reference" name="reference" placeholder="Order reference" required />
-        <button className="primary">Track by reference</button>
+        <input aria-label="Order ID" name="reference" placeholder="Paste an order ID" required />
+        <button className="primary">Track by ID</button>
       </form>
       {error && <p role="alert">{error}</p>}
       {!refs.length && <aside>No saved orders yet. <Link to="/">Start shopping</Link></aside>}

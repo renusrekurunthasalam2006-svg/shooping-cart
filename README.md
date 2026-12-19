@@ -57,8 +57,8 @@ React loads GET /api/products and selects detail pages from that catalogue. GET 
 
 ## Shopping tools
 
-Restart the backend with npm.cmd run local after updating to load the tracking route. Keep the same frontend origin for local history. Open Orders to track a purchase, revisit a receipt or open a product again. To link an older connected purchase, open viora → orders → Documents in Compass and copy the reference field into Track by reference. Keep references private. Forget on this device removes the browser entry only.
+Restart the backend with npm.cmd run local after updating to load the tracking route. Keep the same frontend origin for local history. Open Orders to track a purchase, revisit a receipt or open a product again. To link an older connected purchase, open viora → orders → Documents in Compass and copy the reference field into Track by ID. Keep references private. Forget on this device removes the browser entry only.
 
-Connected mode saves receipt references in local storage for this browser profile. Demo orders last only in the current tab. Tracking uses GET /api/orders/:reference/tracking and simulates one stage per day from creation. There is no courier integration.
+Connected mode saves receipt references in local storage for this browser profile. Demo orders last only in the current tab. Checkout automatically records the receipt reference as the Order ID. Confirmation links to Track order and My orders. Tracking uses GET /api/orders/:reference/tracking and stays at Order placed with four pending steps. There is no courier integration.
 
 Use the heart to save items. Price bounds are inclusive. Rating and list price data are illustrative. The offer filter compares sample list prices with actual selling prices. No extra discount is applied at checkout.

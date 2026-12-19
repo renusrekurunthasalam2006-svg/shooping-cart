@@ -1,4 +1,4 @@
-﻿import { remember } from './Orders'
+﻿import { remember, OrderId } from './Orders'
 import { connected, placeOrder } from './api'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -166,9 +166,12 @@ export function Confirmation() {
     {receipt ? <>
       <h1>Order confirmed</h1>
       <p>Mock payment successful. No money was charged.</p>
-      <p>Order reference · {reference}</p>
+      <OrderId reference={reference} />
       <Summary {...receipt} />
-      <Link to={'/track/'+reference}>Track order</Link>
+      <div className="receipt-actions">
+        <Link className="primary" to={'/track/'+reference}>Track order</Link>
+        <Link to="/orders">My orders</Link>
+      </div>
     </> : <h1>Order not found</h1>}
     <Link to="/">Continue shopping</Link>
   </article>
