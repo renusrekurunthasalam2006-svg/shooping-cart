@@ -39,3 +39,6 @@ Connected build and all 16 frontend tests passed. Edge verified the same order I
 
 ## Catalogue sidebar
 Connected build and all 16 frontend tests passed. Edge passed both modes at 1440, 740 and 390 pixels. Verified sidebar position on larger widths, mobile drawer, filter removal, quick-add total of ₹6,998, checkout and static tracking. Inspected the live 740-pixel preview.
+
+## Store navigation
+Connected build passed with the existing router warnings. All 16 frontend tests passed. Headless Edge passed in connected and demo modes at 1440, 740 and 390 pixels. Verified labeled icons, Deals, category shortcuts, search from Orders, filters, quantity pricing, checkout, tracking, wishlist and quick-add. Browser checks target the checkout form specifically and wait for filtered results.

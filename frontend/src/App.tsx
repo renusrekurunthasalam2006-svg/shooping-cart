@@ -1,5 +1,6 @@
-﻿import { Checkout, Confirmation } from './Checkout'
-import { AddButton, CartLink, CartPage, CartProvider } from './Cart'
+﻿import { Navigation } from './Navigation'
+import { Checkout, Confirmation } from './Checkout'
+import { AddButton, CartPage, CartProvider } from './Cart'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { products } from './products'
 import { Catalogue } from './Catalogue'
@@ -23,7 +24,7 @@ function Details() {
 
 export default function App() {
   return <CartProvider>
-    <header><nav><Link to="/"><i aria-hidden="true">V</i>Viora</Link><Link to="/">Shop</Link><Link to="/?saved=1">Wishlist</Link><Link to="/orders">Orders</Link><CartLink /></nav></header>
+    <Navigation />
     <Routes>
       <Route path="/orders" element={<Orders />} />
       <Route path="/track/:reference" element={<Orders />} />

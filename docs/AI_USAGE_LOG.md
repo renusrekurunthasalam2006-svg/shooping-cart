@@ -24,3 +24,6 @@ Codex reused the existing receipt reference as the displayed Order ID, added a c
 
 ## Responsive filters
 Codex reproduced hidden controls at 740 pixels. The catalogue now uses a persistent sidebar from 620 pixels and a native filter dialog on phones. Quick-add reuses the cart reducer. No changes to order processing or MongoDB were required.
+
+## Store navigation
+Codex implemented an original SVG wordmark and navigation icons. Screenshot review revealed duplicated phone search fields, so the compact header now handles live catalogue search. Cart state and server code were unchanged.

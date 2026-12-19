@@ -50,3 +50,16 @@
   .catalogue .quick-add{margin:0 8px 8px;font-size:13px}
   .catalogue .shortcuts button{font-size:12px;padding:6px 9px}
 }
+@media(max-width:619px){
+  .catalogue .heading>div:first-child{display:flex;justify-content:space-between;align-items:center;width:100%}
+  .catalogue .heading .filter-bar{position:static;padding:0}
+  .catalogue .heading .filter-panel label{display:block;white-space:normal}
+  .catalogue .heading .filter-panel select{width:100%;margin:3px 0 10px}
+  .catalogue .heading .bounds label{width:0}
+  .catalogue .heading .filter-panel span{color:inherit}
+  .catalogue .heading .filter-panel{z-index:4}
+}
+@media(max-width:619px){
+  main.catalogue .heading>label{width:auto}
+  main.catalogue .heading>label select{width:126px}
+}

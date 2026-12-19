@@ -109,19 +109,20 @@ export function Catalogue() {
     {mobile && <button className="primary show-results" onClick={()=>drawer.current?.close()}>Show {visible.length} {visible.length===1?'result':'results'}</button>}
   </>
   return <main className="catalogue">
-    {mobile ? <div className="filter-bar">
-      {search}
-      <button className="open-filters" onClick={()=>drawer.current?.showModal()} aria-haspopup="dialog">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M1 4h18M4 10h12M7 16h6"/></svg>
-        Filters {chips.length || ''}
-      </button>
-      <dialog ref={drawer} className="filter-panel" aria-label="Shopping filters">{filters}</dialog>
-    </div> : <aside className="filter-panel" aria-label="Shopping filters">{filters}</aside>}
+    {!mobile && <aside className="filter-panel" aria-label="Shopping filters">{filters}</aside>}
     <section>
       <div className="heading">
         <div><h1>{onlySaved?'Wishlist':selected+' products'}</h1>
           <span role="status">{visible.length} {visible.length===1?'result':'results'}</span>
         </div>
+        {mobile && <div className="filter-bar">
+
+      <button className="open-filters" onClick={()=>drawer.current?.showModal()} aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M1 4h18M4 10h12M7 16h6"/></svg>
+        Filters {chips.length || ''}
+      </button>
+      <dialog ref={drawer} className="filter-panel" aria-label="Shopping filters">{filters}</dialog>
+    </div>}
         {select('sort','Sort by',[['','Featured'],['low','Price: low to high'],['high','Price: high to low'],['rating','Top rated'],['deal','Biggest discount']])}
       </div>
       <div className="shortcuts" aria-label="Quick filters">

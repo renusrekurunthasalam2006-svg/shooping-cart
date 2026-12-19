@@ -1,6 +1,4 @@
-﻿nav .cart-link{margin-left:auto;gap:7px}
-.cart-link b{background:#6337cc;color:white;padding:2px 8px;font-size:14px;border-radius:20px}
-.primary{background:#6435ce;color:white;font-weight:600;width:100%;max-width:330px;justify-content:center;padding:14px}
+﻿.primary{background:#6435ce;color:white;font-weight:600;width:100%;max-width:330px;justify-content:center;padding:14px}
 .primary:hover{background:#5024b6;color:white}
 button:disabled{opacity:.5;cursor:not-allowed}
 .basket{max-width:1060px}
@@ -15,7 +13,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .basket strong.heading{border-top:1px solid #e6e6f0;padding-top:16px;margin:0}
 @media(max-width:940px){.basket-layout{grid-template-columns:1fr}}
 @media(max-width:600px){
-nav{gap:14px}
 .line{grid-template-columns:25% 1fr;padding:12px;gap:10px}
 .line strong{grid-column:2}
 .controls{gap:5px;flex-wrap:wrap}

@@ -1,12 +1,9 @@
 ﻿*{box-sizing:border-box}
 body{background:#f8f9fd;color:#18192d;font:16px/1.5 "Segoe UI",sans-serif}
 header{background:white;border-bottom:1px solid #e7e7ef}
-nav,main,article{width:min(92%,1300px);margin:auto}
-nav,nav a,.heading,button{display:flex;align-items:center}
-nav{height:76px;gap:48px}
+main,article{width:min(92%,1300px);margin:auto}
+.heading,button{display:flex;align-items:center}
 a{color:#6337cc;text-decoration:none;font-weight:600}
-nav a:first-child{font-size:27px;font-weight:800;letter-spacing:-1px;color:#191833;gap:9px}
-i{background:linear-gradient(130deg,#2866f6,#783ae8 55%,#ec4899);color:white;border-radius:12px;width:38px;text-align:center}
 main,.detail{display:grid;grid-template-columns:226px 1fr;gap:36px;margin-top:36px}
 aside,.card{background:white;border:1px solid #e6e6f0;border-radius:18px;padding:20px;align-self:start}
 h1,h2{margin:0;letter-spacing:-.03em}
