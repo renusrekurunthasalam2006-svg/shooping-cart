@@ -34,7 +34,7 @@ function Summary({lines,total}: Receipt) {
   return <aside>
     <h2>Order summary</h2>
     {lines.map(line => <p className="heading" key={line.name}>
-      {line.name} × {line.quantity} <b>{price(line.amount)}</b>
+      <span>{line.name}<br />{price(line.amount / line.quantity)} × {line.quantity}</span> <b>{price(line.amount)}</b>
     </p>)}
     <p className="heading">Delivery <b>Free</b></p>
     <strong className="heading">Total <span>{price(total)}</span></strong>

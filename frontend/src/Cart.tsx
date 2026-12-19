@@ -39,9 +39,14 @@ export function CartLink() {
   </Link>
 }
 
-export function AddButton({id}: {id: string}) {
+export function AddButton({item}: {item: {id:string, priceInPaise:number, description:string}}) {
   const {cart, dispatch} = useCart()
+  const { id, priceInPaise, description } = item
+  const line = summarize(cart).lines.find(entry => entry.id === id)
   return <>
+    <strong aria-live="polite">{line ? price(line.amount) : price(priceInPaise)} {line ? "in cart" : "each"}</strong>
+    {line && <div>{price(priceInPaise)} × {line.quantity} = {price(line.amount)}</div>}
+    <p>{description}</p>
     <button className="primary" disabled={cart[id] === limit}
       onClick={() => dispatch({type:'add', id})}>
       {cart[id] === limit ? 'Limit reached (99)' : 'Add to cart'}
@@ -62,7 +67,7 @@ export function CartPage() {
           <img src={image} alt="" />
           <div>
             <Link to={'/products/' + id}>{name}</Link>
-            <div>{price(priceInPaise)} each</div>
+            <div>{price(priceInPaise)} × {quantity} = {price(amount)}</div>
             <div className="controls">
               <button aria-label={'Decrease ' + name} disabled={quantity === 1}
                 onClick={() => dispatch({type:'decrease', id})}>−</button>

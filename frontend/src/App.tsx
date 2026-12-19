@@ -60,7 +60,7 @@ function Details() {
     {item ? <div className="detail">
       <img src={item.image} alt={item.name} />
       <section><small>{item.category}</small><h1>{item.name}</h1>
-        <strong>{price(item.priceInPaise)}</strong><p>{item.description}</p><AddButton id={item.id} />
+        <AddButton item={item} />
       </section>
     </div> : <h1>Product not found</h1>}
   </article>
